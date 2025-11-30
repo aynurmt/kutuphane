@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Kütüphane - Kitap İşlemleri</title>
+</head>
+<body style="margin:0; padding:0; background:linear-gradient(to bottom, #0A3E8C 0%, #0869CC 5%, #0869CC 95%, #0A3E8C 100%); font-family:'MS Sans Serif', Tahoma, sans-serif; font-size:8pt; color:white;">
+
+<div style="background:linear-gradient(to bottom, #0A3E8C, #1E78E0); padding:5px 10px; font-weight:bold; border-bottom:2px solid #12489A; color:white; position:relative;">
+    Kütüphane - Kitap İşlemleri
+    <a href="https://www.osmaniye.edu.tr/kutuphane" target="_blank" style="position:absolute; right:10px; top:6px; background:#1E50A2; color:white; padding:7px 16px; text-decoration:none; border:1px solid #0A3E8C; font-weight:bold;">
+        KÜTÜPHANE VE DOKÜMANTASYON DAİRE BAŞKANLIĞI OKÜ
+    </a>
+</div>
+
+<div style="text-align:center; padding:10px 0; background:#1E78E0;">
+    <img src="https://i.arkeolojikhaber.com/images/2020/13/28407.jpg" alt="Kitap rafları" width="700" style="border:5px solid #0A3E8C; border-radius:8px;">
+</div>
+
+<table style="width:100%; height:calc(100vh - 260px);">
+    <tr>
+        <td style="width:240px; background:#1E78E0; border-right:2px solid #0A3E8C; padding:15px; vertical-align:top;">
+            <div style="background:linear-gradient(to right, #08468C, #1C63B0); padding:12px; border:1px solid #0A53B0; margin-bottom:20px;">
+                <b style="color:#C0E0FF;">Kitap İşlemleri</b><br><br>
+                <a href="#" style="color:white; text-decoration:none; display:block; margin:8px 0;">Yeni Kitap Ekle</a>
+                <a href="#" style="color:white; text-decoration:none; display:block; margin:8px 0;">Kitap Ara</a>
+                <a href="#" style="color:white; text-decoration:none; display:block; margin:8px 0;">Emanet Ver</a>
+                <a href="#" style="color:white; text-decoration:none; display:block; margin:8px 0;">Geri Al</a>
+            </div>
+            <div style="background:linear-gradient(to right, #08468C, #1C63B0); padding:12px; border:1px solid #0A53B0;">
+                <b style="color:#C0E0FF;">Kütüphane Durumu</b><br><br>
+                Toplam Kitap: <span id="toplam">3</span><br>
+                Emanette: 1<br>
+                Geciken: 0
+            </div>
+        </td>
+
+        <td style="padding:20px; vertical-align:top;">
+            <div style="background:linear-gradient(to right, #08468C, #1C63B0); padding:15px; border:1px solid #0A53B0; margin-bottom:20px;">
+                <b>Yeni Kitap Ekle</b><br><br>
+                Kitap Adı: <input type="text" id="kitapadi" style="width:320px; margin-bottom:8px;"><br>
+                Yazar: <input type="text" id="yazar" style="width:270px; margin-bottom:8px;"><br>
+                Yayınevi: <input type="text" id="yayinevi" style="width:220px; margin-bottom:8px;"><br>
+                Raf No: <input type="text" id="raf" style="width:100px;">
+                <button onclick="kitapEkle()" style="background:#8A8A8A; color:white; padding:6px 18px; border:1px solid #000; margin-left:20px; cursor:pointer;">Kaydet</button>
+            </div>
+
+            <b style="font-size:10pt; color:#C0E0FF;">Kayıtlı Kitaplar</b><br><br>
+
+            <div id="kitaplistesi">
+                <div style="background:#1E50A2; padding:12px; margin:10px 0; border:1px solid #0A3E8C;" data-adi="1984" data-yazar="George Orwell" data-yayinevi="Can" data-raf="A-12">
+                    <strong>1984</strong> - George Orwell<br>Yayınevi: Can | Raf: A-12 | Rafta
+                    <button style="float:right; background:#8A5A24; color:white; padding:4px 10px; border:none; margin-left:5px;" onclick="this.parentElement.remove(); guncelleSayac()">Sil</button>
+                    <button style="float:right; background:#8A5A24; color:white; padding:4px 10px; border:none;" onclick="duzenle(this)">Güncelle</button>
+                </div>
+
+                <div style="background:#1E50A2; padding:12px; margin:10px 0; border:1px solid #0A3E8C;" data-adi="Suç ve Ceza" data-yazar="Dostoyevski" data-yayinevi="İş Bankası" data-raf="B-08">
+                    <strong>Suç ve Ceza</strong> - Dostoyevski<br>Yayınevi: İş Bankası | Raf: B-08 | Emanette
+                    <button style="float:right; background:#8A5A24; color:white; padding:4px 10px; border:none; margin-left:5px;" onclick="this.parentElement.remove(); guncelleSayac()">Sil</button>
+                    <button style="float:right; background:#8A5A24; color:white; padding:4px 10px; border:none;" onclick="duzenle(this)">Güncelle</button>
+                </div>
+
+                <div style="background:#1E50A2; padding:12px; margin:10px 0; border:1px solid #0A3E8C;" data-adi="Küçük Prens" data-yazar="A. de Saint-Exupéry" data-yayinevi="Mavibulut" data-raf="Ç-03">
+                    <strong>Küçük Prens</strong> - A. de Saint-Exupéry<br>Yayınevi: Mavibulut | Raf: Ç-03 | Rafta
+                    <button style="float:right; background:#8A5A24; color:white; padding:4px 10px; border:none; margin-left:5px;" onclick="this.parentElement.remove(); guncelleSayac()">Sil</button>
+                    <button style="float:right; background:#8A5A24; color:white; padding:4px 10px; border:none;" onclick="duzenle(this)">Güncelle</button>
+                </div>
+            </div>
+        </td>
+    </tr>
+</table>
+
+<div style="position:fixed; bottom:0; left:0; right:0; background:#1E78E0; padding:4px 10px; border-top:2px solid #0A53B0; font-size:8pt;">
+    Osmaniye Korkut Ata Üniversitesi | Kütüphane ve Dokümantasyon Daire Başkanlığı
+</div>
+
+<script>
+function kitapEkle() {
+    var adi = document.getElementById("kitapadi").value.trim();
+    var yazar = document.getElementById("yazar").value.trim();
+    var yayinevi = document.getElementById("yayinevi").value.trim();
+    var raf = document.getElementById("raf").value.trim();
+
+    if (adi === "" || yazar === "") {
+        alert("Kitap adı ve yazar zorunludur!");
+        return;
+    }
+
+    var yeniDiv = document.createElement("div");
+    yeniDiv.style = "background:#1E50A2; padding:12px; margin:10px 0; border:1px solid #0A3E8C;";
+    yeniDiv.setAttribute("data-adi", adi);
+    yeniDiv.setAttribute("data-yazar", yazar);
+    yeniDiv.setAttribute("data-yayinevi", yayinevi);
+    yeniDiv.setAttribute("data-raf", raf || "Belirtilmedi");
+
+    yeniDiv.innerHTML = 
+        "<strong>" + adi + "</strong> - " + yazar + "<br>" +
+        "Yayınevi: " + (yayinevi || "Yok") + " | Raf: " + (raf || "Yok") + " | Rafta " +
+        '<button style="float:right; background:#8A5A24; color:white; padding:4px 10px; border:none; margin-left:5px;" onclick="this.parentElement.remove(); guncelleSayac()">Sil</button>' +
+        '<button style="float:right; background:#8A5A24; color:white; padding:4px 10px; border:none;" onclick="duzenle(this)">Güncelle</button>';
+
+    document.getElementById("kitaplistesi").appendChild(yeniDiv);
+
+    document.getElementById("kitapadi").value = "";
+    document.getElementById("yazar").value = "";
+    document.getElementById("yayinevi").value = "";
+    document.getElementById("raf").value = "";
+
+    guncelleSayac();
+}
+
+function guncelleSayac() {
+    document.getElementById("toplam").innerText = document.getElementById("kitaplistesi").children.length;
+}
+
+function duzenle(btn) {
+    var div = btn.parentElement;
+    var eskiAdi = div.getAttribute("data-adi");
+    var yeniAdi = prompt("Yeni kitap adı:", eskiAdi);
+    if (yeniAdi && yeniAdi.trim() !== "") {
+        div.setAttribute("data-adi", yeniAdi.trim());
+        div.innerHTML = div.innerHTML.replace(/<strong>.*?<\/strong>/, "<strong>" + yeniAdi.trim() + "</strong>");
+    }
+}
+</script>
+
+</body>
+</html>
